@@ -30,6 +30,16 @@
     }
   }
 
+  function trackEvent(eventName, params = {}) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      }
+    } catch (_) {}
+  }
+
+  let isInitialized = false;
+
   const state = {
     theme: localStorage.getItem(STORAGE.theme) || 'dark',
     lang: localStorage.getItem(STORAGE.lang) || 'en',
@@ -392,6 +402,12 @@
     }
 
     const code = $('codeEditor').value;
+    if (isInitialized) {
+      trackEvent('run_code', {
+        mode: state.mode,
+        question_id: state.mode === 'question' ? state.activeQuestionId : 'scratchpad'
+      });
+    }
     runnerFrame = document.createElement('iframe');
     runnerFrame.setAttribute('sandbox', 'allow-scripts');
     runnerFrame.style.display = 'none';
@@ -451,6 +467,11 @@
         fx.pop($('markSolvedBtn'), 0.94);
         fx.pop($('topSolvedBadge'), 0.85);
         showToast(`Q${String(q.num).padStart(2, '0')} passed! Marked as solved ✓`);
+        trackEvent('solve_question', {
+          question_id: q.id,
+          difficulty: q.difficulty,
+          method: 'auto_tests'
+        });
       }
     }
   }
@@ -1242,6 +1263,7 @@
     renderAllQuestionChrome();
     loadEditorForCurrent();
     clearOutput(false);
+    trackEvent('select_question', { question_id: q.id, category: q.categoryId });
   }
 
   function openScratchpad() {
@@ -1251,6 +1273,7 @@
     renderAllQuestionChrome();
     loadEditorForCurrent();
     runCurrentCode();
+    trackEvent('open_scratchpad');
   }
 
   function toggleSolved(qId) {
@@ -1260,6 +1283,7 @@
     } else {
       state.solvedSet.add(qId);
       showToast('Marked as solved ✓');
+      trackEvent('solve_question', { question_id: qId, method: 'manual' });
     }
     localStorage.setItem(STORAGE.solved, JSON.stringify([...state.solvedSet]));
     renderCurriculumTree();
@@ -1457,6 +1481,9 @@
   function setView(viewName) {
     state.activeView = viewName;
     localStorage.setItem(STORAGE.view, viewName);
+    if (isInitialized) {
+      trackEvent('switch_view', { view_name: viewName });
+    }
 
     document.querySelectorAll('.nav-pill').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.view === viewName);
@@ -1622,6 +1649,7 @@
         try {
           localStorage.setItem(STORAGE.quizAnswers, JSON.stringify(state.quizAnswers));
         } catch (_) {}
+        trackEvent('answer_quiz', { quiz_id: q.id, correct: idx === q.answer });
         renderQuiz(idx === q.answer ? 'correct' : 'wrong');
       });
       optsBox.appendChild(btn);
@@ -1849,6 +1877,7 @@
         closeLangMenu();
         applyLanguage(lang.code);
         showToast(lang.label);
+        trackEvent('change_language', { language: lang.code });
       });
       grid.appendChild(btn);
     }
@@ -2205,5 +2234,6 @@
     } else {
       clearOutput(false);
     }
+    isInitialized = true;
   });
 })();
