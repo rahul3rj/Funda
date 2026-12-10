@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>funda — Interactive Coding Practice</title>
+  <link id="faviconLink" rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
+  <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/funda-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/anime.min.js" defer></script>
+  <script src="i18n.js"></script>
+  <script src="questions.js"></script>
+  <script src="portal.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn sidebar-toggle-btn" id="toggleSidebarBtn" type="button" title="Toggle Curriculum Sidebar (Ctrl+B)" aria-label="Toggle sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        </button>
+
+        <a href="#" class="brand" id="brandHomeBtn" title="funda">
+          <img src="assets/funda-logo.png" alt="funda logo" class="brand-logo-img" id="brandLogoImg" />
+          <span class="brand-name">funda</span>
+        </a>
+
+        <!-- Track / Language Dropdown -->
+        <div class="track-dropdown" id="trackDropdown">
+          <button class="track-trigger" id="trackTriggerBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="track-svg-wrap" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#F7DF1E"/>
+                <path d="M12.6 17.6c.4.7.9 1.2 1.8 1.2.8 0 1.3-.4 1.3-.9 0-.6-.5-.9-1.4-1.3l-.5-.2c-1.4-.6-2.3-1.3-2.3-2.9 0-1.4 1.1-2.5 2.8-2.5 1.2 0 2.1.4 2.7 1.5l-1.5.9c-.3-.6-.7-.8-1.2-.8-.6 0-.9.3-.9.8 0 .5.3.8 1.2 1.1l.5.2c1.6.7 2.5 1.4 2.5 3 0 1.7-1.4 2.7-3.2 2.7-1.8 0-2.9-.8-3.5-1.9l1.7-.9zm-6.1.2c.3.5.6.9 1.2.9.6 0 1-.2 1-1.2v-6.3h1.9v6.4c0 2-1.1 2.9-2.8 2.9-1.5 0-2.4-.8-2.8-1.7l1.5-1z" fill="#181818"/>
+              </svg>
+            </span>
+            <span class="track-name" id="activeTrackLabel">JavaScript</span>
+            <svg class="track-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="track-menu" id="trackMenu" role="listbox" hidden>
+            <button class="track-option active" data-track="js" type="button" role="option" aria-selected="true">
+              <span class="track-opt-left">
+                <span class="track-svg-wrap" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#F7DF1E"/>
+                    <path d="M12.6 17.6c.4.7.9 1.2 1.8 1.2.8 0 1.3-.4 1.3-.9 0-.6-.5-.9-1.4-1.3l-.5-.2c-1.4-.6-2.3-1.3-2.3-2.9 0-1.4 1.1-2.5 2.8-2.5 1.2 0 2.1.4 2.7 1.5l-1.5.9c-.3-.6-.7-.8-1.2-.8-.6 0-.9.3-.9.8 0 .5.3.8 1.2 1.1l.5.2c1.6.7 2.5 1.4 2.5 3 0 1.7-1.4 2.7-3.2 2.7-1.8 0-2.9-.8-3.5-1.9l1.7-.9zm-6.1.2c.3.5.6.9 1.2.9.6 0 1-.2 1-1.2v-6.3h1.9v6.4c0 2-1.1 2.9-2.8 2.9-1.5 0-2.4-.8-2.8-1.7l1.5-1z" fill="#181818"/>
+                  </svg>
+                </span>
+                <span>JS</span>
+                <span class="track-sub">JavaScript</span>
+              </span>
+              <span class="track-check">✓</span>
+            </button>
+            <button class="track-option disabled" type="button" role="option" aria-disabled="true" disabled>
+              <span class="track-opt-left">
+                <span class="track-svg-wrap" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <path d="M12 2L3.5 6.9v10.2L12 22l8.5-4.9V6.9L12 2z" fill="#5FA04E"/>
+                    <path d="M12 4.5l6.4 3.7v7.6L12 19.5l-6.4-3.7V8.2L12 4.5z" fill="#1B2B17" fill-opacity="0.25"/>
+                    <text x="12" y="14.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="6.8" fill="#FFFFFF">JS</text>
+                  </svg>
+                </span>
+                <span>Node.js</span>
+              </span>
+              <span class="soon-pill">Soon</span>
+            </button>
+            <button class="track-option disabled" type="button" role="option" aria-disabled="true" disabled>
+              <span class="track-opt-left">
+                <span class="track-svg-wrap" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#3178C6"/>
+                    <path d="M10.4 13.1H8.2v6.2H6.3v-6.2H4.1v-1.6h6.3v1.6zm3.2 4.6c.4.3.9.5 1.5.5.6 0 1-.2 1-.6 0-.4-.3-.6-1.1-.9-.5-.2-.9-.4-1.2-.6-.6-.4-.9-.9-.9-1.6 0-1.3 1-2.2 2.6-2.2.9 0 1.7.2 2.2.7l-.9 1.3c-.4-.3-.9-.5-1.4-.5-.5 0-.8.2-.8.5 0 .4.3.6 1.1.9.6.2 1 .4 1.3.7.6.4.9.9.9 1.6 0 1.4-1.1 2.3-2.8 2.3-1 0-2-.3-2.6-.9l1.1-1.4z" fill="#FFFFFF"/>
+                  </svg>
+                </span>
+                <span>TypeScript</span>
+              </span>
+              <span class="soon-pill">Soon</span>
+            </button>
+            <button class="track-option disabled" type="button" role="option" aria-disabled="true" disabled>
+              <span class="track-opt-left">
+                <span class="track-svg-wrap" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="2.1" fill="#61DAFB"/>
+                    <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35"/>
+                    <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(60 12 12)"/>
+                    <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(120 12 12)"/>
+                  </svg>
+                </span>
+                <span>React</span>
+              </span>
+              <span class="soon-pill">Soon</span>
+            </button>
+            <button class="track-option disabled" type="button" role="option" aria-disabled="true" disabled>
+              <span class="track-opt-left">
+                <span class="track-svg-wrap" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 6.5L7 12M12 6.5L17 12M7 12L4.5 17.5M7 12L9.5 17.5M17 12L14.5 17.5M17 12L19.5 17.5" stroke="#C586C0" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="12" cy="5.5" r="2.1" fill="#C586C0"/>
+                    <circle cx="7" cy="12" r="1.9" fill="#C586C0"/>
+                    <circle cx="17" cy="12" r="1.9" fill="#C586C0"/>
+                    <circle cx="4.5" cy="17.5" r="1.5" fill="#E2AA5B"/>
+                    <circle cx="9.5" cy="17.5" r="1.5" fill="#E2AA5B"/>
+                    <circle cx="14.5" cy="17.5" r="1.5" fill="#E2AA5B"/>
+                    <circle cx="19.5" cy="17.5" r="1.5" fill="#E2AA5B"/>
+                  </svg>
+                </span>
+                <span>DSA</span>
+              </span>
+              <span class="soon-pill">Soon</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Primary">
+          <button class="nav-pill active" data-view="workspace" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>Practice</span>
+          </button>
+          <button class="nav-pill" data-view="questions" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            <span>All 50</span>
+          </button>
+          <button class="nav-pill" data-view="quiz" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span>Quiz</span>
+          </button>
+          <button class="nav-pill" data-view="cheatsheets" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Cheatsheets</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button class="search-trigger" id="openSearchBtn" type="button" title="Jump to any question (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span class="search-placeholder" data-i18n="search_placeholder">Search questions...</span>
+          <kbd class="kbd">Ctrl K</kbd>
+        </button>
+
+        <button class="video-top-btn" id="openVideoTopBtn" type="button" title="Watch ~1 Hour JS Fundamentals Video">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <span data-i18n="video_btn">1hr Video</span>
+        </button>
+
+        <!-- UI Language Switcher -->
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-trigger" id="langTriggerBtn" type="button" aria-haspopup="listbox" aria-expanded="false" title="Interface Language">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span id="activeLangCode">EN</span>
+            <svg class="track-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" hidden></div>
+        </div>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <div class="progress-chip" title="Solved Questions">
+          <span class="progress-chip-num" id="topSolvedBadge">0</span>
+          <span class="progress-chip-den" id="topTotalBadge">/ 50</span>
+        </div>
+
+        <a
+          class="creator-badge"
+          href="https://x.com/rahul_3rj"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Designed by @rahul_3rj"
+        >
+          <span class="creator-x-box" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </span>
+          <span class="creator-meta">
+            <span class="creator-sub">designed by</span>
+            <span class="creator-handle">@rahul_3rj</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace" id="workspaceRoot">
+      <!-- Left Sidebar: Curriculum -->
+      <aside class="sidebar-left" id="sidebarLeft" aria-label="Practice Curriculum">
+        <div class="sidebar-header">
+          <span class="sidebar-title">JS Curriculum</span>
+          <span class="sidebar-count" id="totalQuestionsCount">50 problems</span>
+        </div>
+
+        <div class="scratchpad-nav-wrap">
+          <button class="scratchpad-btn" id="openScratchpadBtn" type="button">
+            <span class="scratchpad-icon">⚡</span>
+            <span class="scratchpad-text">Free Scratchpad</span>
+            <span class="scratchpad-tag">Sandbox</span>
+          </button>
+        </div>
+
+        <div class="sidebar-tree" id="curriculumTree"></div>
+
+        <div class="sidebar-footer">
+          <div class="progress-row">
+            <span class="progress-label">PROGRESS</span>
+            <span class="progress-numbers" id="progressSummaryText">0 / 50</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFillBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Stage -->
+      <main class="stage-center">
+        <!-- View: Practice Workspace -->
+        <section class="stage-view active" id="view-workspace">
+          <!-- Compact Unified Action Header -->
+          <div class="stage-action-bar">
+            <div class="stage-bar-left">
+              <span class="q-badge-pill" id="activeQuestionBadge">Q01</span>
+              <h1 class="stage-title" id="stageTitle">Swap Two Variables Without Temp</h1>
+              <span class="diff-badge diff-Easy" id="activeDifficultyBadge">Easy</span>
+            </div>
+
+            <div class="stage-bar-right">
+              <div class="inline-stats" aria-label="Run Summary">
+                <span class="inline-stat" id="metricTestsWrap"><span data-i18n="stat_tests">Tests</span> <strong id="metricTests">—</strong></span>
+                <span class="inline-stat"><span data-i18n="stat_logs">Logs</span> <strong id="metricLogs">0</strong></span>
+                <span class="inline-stat" id="metricErrorsWrap"><span data-i18n="stat_errors">Errors</span> <strong id="metricErrors">0</strong></span>
+                <span class="inline-stat" id="metricDuration" data-i18n="ready">Ready</span>
+              </div>
+
+              <div class="bar-divider"></div>
+
+              <button class="action-btn icon-only" id="layoutToggleBtn" type="button" title="Switch Split Layout (Side-by-Side / Stacked)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+              </button>
+              <button class="action-btn" id="resetCodeBtn" type="button" title="Reset editor back to starter template">
+                <span>Reset</span>
+              </button>
+              <button class="action-btn" id="clearConsoleBtn" type="button" title="Clear output panel">
+                <span>Clear</span>
+              </button>
+              <button class="run-btn" id="runCodeBtn" type="button" title="Run JavaScript (Ctrl+Enter)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                <span>Run</span>
+                <kbd class="run-kbd">Ctrl+↵</kbd>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dot-Grid Workbench -->
+          <div class="canvas-panel">
+            <div class="workbench-split" id="workbenchSplit">
+              <!-- Editor Pane -->
+              <div class="pane editor-pane">
+                <div class="pane-header">
+                  <div class="pane-title">
+                    <span class="dot dot-test"></span>
+                    <span id="editorFileLabel">q01-solution.js</span>
+                  </div>
+                  <div class="pane-tools">
+                    <span class="pane-meta" id="cursorPosLabel">Ln 1, Col 1</span>
+                    <button class="mini-btn" id="copyCodeBtn" type="button" title="Copy code">Copy</button>
+                  </div>
+                </div>
+                <div class="editor-body">
+                  <div class="line-gutter" id="lineGutter" aria-hidden="true">1</div>
+                  <div class="editor-stack">
+                    <pre class="code-highlight" id="codeHighlightPre" aria-hidden="true"><code id="codeHighlight"></code></pre>
+                    <textarea
+                      id="codeEditor"
+                      class="code-textarea"
+                      spellcheck="false"
+                      autocapitalize="off"
+                      autocomplete="off"
+                      autocorrect="off"
+                      aria-label="JavaScript Code Editor"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Output Pane -->
+              <div class="pane output-pane">
+                <div class="pane-header">
+                  <div class="filter-tabs" role="tablist">
+                    <button class="filter-tab active" data-filter="all" type="button"><span data-i18n="tab_all">All</span> <span class="tab-count" id="countAll">0</span></button>
+                    <button class="filter-tab" data-filter="test" type="button"><span data-i18n="tab_tests">Tests</span> <span class="tab-count" id="countTest">0</span></button>
+                    <button class="filter-tab" data-filter="log" type="button"><span data-i18n="tab_logs">Logs</span> <span class="tab-count" id="countLog">0</span></button>
+                    <button class="filter-tab" data-filter="error" type="button"><span data-i18n="tab_errors">Errors</span> <span class="tab-count" id="countError">0</span></button>
+                  </div>
+                  <div class="pane-tools">
+                    <button class="mini-btn" id="expandAllBtn" type="button" title="Expand all object trees">Expand</button>
+                    <button class="mini-btn" id="collapseAllBtn" type="button" title="Collapse all object trees">Collapse</button>
+                  </div>
+                </div>
+
+                <div class="output-stream" id="outputStream"></div>
+              </div>
+            </div>
+
+            <!-- Bottom Quick-Insert & Shortcuts Dock -->
+            <div class="bottom-utility-dock">
+              <div class="quick-insert-group">
+                <span class="dock-label">QUICK INSERT</span>
+                <button class="snippet-chip" type="button" data-snippet="console.log();">+ console.log()</button>
+                <button class="snippet-chip" type="button" data-snippet="console.table([]);">+ console.table()</button>
+                <button class="snippet-chip" type="button" data-snippet='show("Result", );'>+ show()</button>
+                <button class="snippet-chip" type="button" data-snippet='test("case", actual, expected);'>+ test()</button>
+                <button class="snippet-chip" type="button" data-snippet="for (const item of arr) {\n  \n}">+ for..of</button>
+              </div>
+              <div class="dock-shortcuts">
+                <span><kbd>Ctrl+↵</kbd> run</span>
+                <span><kbd>Tab</kbd> indent</span>
+                <span><kbd>Ctrl+B</kbd> sidebar</span>
+                <span><kbd>Ctrl+K</kbd> search</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Quiz Arena -->
+        <section class="stage-view" id="view-quiz">
+          <div class="stage-action-bar">
+            <div class="stage-bar-left">
+              <span class="q-badge-pill">QUIZ</span>
+              <h1 class="stage-title">JavaScript Basics Quiz</h1>
+              <span class="diff-badge diff-Medium" id="quizTopicBadge">All Topics</span>
+            </div>
+            <div class="stage-bar-right">
+              <div class="inline-stats">
+                <span class="inline-stat" id="quizScoreWrap"><span data-i18n="quiz_score">Score</span> <strong id="quizScoreText">0 / 20</strong></span>
+                <span class="inline-stat"><span data-i18n="quiz_accuracy">Accuracy</span> <strong id="quizAccuracyText">—</strong></span>
+                <span class="inline-stat"><span data-i18n="quiz_streak">Streak</span> <strong id="quizStreakText">0</strong></span>
+              </div>
+              <div class="bar-divider"></div>
+              <button class="action-btn" id="quizResetBtn" type="button">Reset Quiz</button>
+            </div>
+          </div>
+
+          <div class="canvas-panel quiz-panel">
+            <div class="quiz-toolbar">
+              <div class="filter-tabs" id="quizTopicTabs">
+                <button class="filter-tab active" data-topic="all" type="button" data-i18n="quiz_tab_all">All (20)</button>
+                <button class="filter-tab" data-topic="Types & Coercion" type="button" data-i18n="quiz_tab_types">Types</button>
+                <button class="filter-tab" data-topic="Scope & Closures" type="button" data-i18n="quiz_tab_closures">Closures</button>
+                <button class="filter-tab" data-topic="Arrays & Objects" type="button" data-i18n="quiz_tab_arrays">Arrays</button>
+                <button class="filter-tab" data-topic="This & Prototypes" type="button" data-i18n="quiz_tab_this">this &amp; OOP</button>
+                <button class="filter-tab" data-topic="Async & Event Loop" type="button" data-i18n="quiz_tab_async">Async</button>
+              </div>
+              <div class="quiz-progress-label" id="quizProgressLabel">Question 1 of 20</div>
+            </div>
+
+            <div class="quiz-arena-scroll">
+              <div class="quiz-card" id="quizCard">
+                <div class="quiz-card-top">
+                  <span class="quiz-q-num" id="quizQNum">QUIZ 01</span>
+                  <span class="quiz-q-topic" id="quizQTopic">Types &amp; Coercion</span>
+                </div>
+                <h2 class="quiz-question-text" id="quizQuestionText"></h2>
+                <pre class="quiz-code-block" id="quizCodeBlock"><code id="quizCodeContent"></code></pre>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-explanation" id="quizExplanation" hidden>
+                  <div class="quiz-exp-title" id="quizExpTitle">Explanation</div>
+                  <p class="quiz-exp-body" id="quizExpBody"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-footer-bar">
+              <div class="quiz-dots-strip" id="quizDotsStrip"></div>
+              <div class="quiz-nav-btns">
+                <button class="action-btn" id="quizPrevBtn" type="button">&larr; Prev</button>
+                <button class="run-btn" id="quizNextBtn" type="button">Next &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: All 50 Questions Directory -->
+        <section class="stage-view" id="view-questions">
+          <div class="directory-header-row">
+            <div>
+              <h1 class="stage-title">50 JavaScript Challenges</h1>
+              <p class="stage-subtitle">Pick any problem to open it in the editor and run built-in tests.</p>
+            </div>
+          </div>
+          <div class="canvas-panel directory-panel">
+            <div class="directory-toolbar">
+              <div class="filter-tabs" id="difficultyFilterTabs">
+                <button class="filter-tab active" data-diff="all" type="button">All 50</button>
+                <button class="filter-tab" data-diff="Easy" type="button">Easy</button>
+                <button class="filter-tab" data-diff="Medium" type="button">Medium</button>
+                <button class="filter-tab" data-diff="Hard" type="button">Hard</button>
+                <button class="filter-tab" data-diff="unsolved" type="button">Unsolved</button>
+                <button class="filter-tab" data-diff="solved" type="button">Solved</button>
+              </div>
+              <div class="directory-search-wrap">
+                <input type="text" id="directorySearchInput" class="directory-search" placeholder="Filter by keyword or concept..." />
+              </div>
+            </div>
+            <div class="questions-grid" id="questionsGrid"></div>
+          </div>
+        </section>
+
+        <!-- View: Cheatsheets -->
+        <section class="stage-view" id="view-cheatsheets">
+          <div class="directory-header-row">
+            <div>
+              <h1 class="stage-title">JavaScript Core Cheatsheets</h1>
+              <p class="stage-subtitle">Quick mental models for coercion, arrays, `this` binding, the event loop, and helpers.</p>
+            </div>
+          </div>
+          <div class="canvas-panel cheatsheet-panel">
+            <div class="cheatsheets-grid" id="cheatsheetsGrid"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Problem Guide & Navigation -->
+      <aside class="sidebar-right" aria-label="Question Details">
+        <div class="question-card">
+          <div class="question-top-meta">
+            <span class="step-counter" id="rightStepLabel">QUESTION 1 / 50</span>
+            <span class="badge-category" id="rightCategoryBadge">FOUNDATIONS</span>
+          </div>
+
+          <h2 class="question-title" id="rightQuestionTitle">Swap Two Variables Without Temp</h2>
+
+          <div class="question-body" id="rightQuestionPrompt"></div>
+
+          <div class="example-block" id="rightExampleBlock">
+            <div class="example-label">EXAMPLE</div>
+            <pre class="example-code" id="rightExampleCode"></pre>
+          </div>
+
+          <!-- KEY IDEA Callout -->
+          <div class="key-idea-box" id="keyIdeaBox">
+            <div class="key-idea-header">
+              <div class="key-idea-title-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path></svg>
+                <span>KEY IDEA</span>
+              </div>
+              <button class="hint-toggle-btn" id="toggleHintBtn" type="button">Hide</button>
+            </div>
+            <p class="key-idea-text" id="rightKeyIdea"></p>
+          </div>
+
+          <!-- Compact Module Step Dots -->
+          <div class="module-dots-wrap" id="moduleDotsWrap">
+            <div class="module-dots-head">
+              <span id="stepperCategoryTitle">MODULE</span>
+              <span id="stepperCounter">1 / 6</span>
+            </div>
+            <div class="module-dots" id="stepperTrack"></div>
+          </div>
+
+          <button class="btn-solve" id="markSolvedBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span id="markSolvedLabel">Mark Solved</span>
+          </button>
+
+          <div class="nav-prev-next">
+            <button class="btn-back" id="prevQuestionBtn" type="button">&larr; Back</button>
+            <button class="btn-next" id="nextQuestionBtn" type="button">
+              <span id="nextQuestionText">Next</span> &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="notes-card">
+          <div class="notes-head">
+            <span class="learn-header">MY NOTES</span>
+            <span class="notes-saved-hint" id="notesSavedStatus">auto-saved</span>
+          </div>
+          <textarea
+            id="questionNotesInput"
+            class="notes-textarea"
+            placeholder="Jot down edge cases, time complexity, or takeaways for this question..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="learn-card">
+          <div class="learn-header">CONCEPTS</div>
+          <div class="concept-tags" id="rightConceptsList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Search Modal -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search Questions">
+      <div class="search-modal-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="modalSearchInput" placeholder="Jump to any of 50 JS questions..." autocomplete="off" />
+        <button class="kbd kbd-btn" id="closeSearchEscBtn" type="button" title="Close (Esc)">ESC</button>
+      </div>
+      <div class="search-modal-results" id="modalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Floating Minimizable YouTube Video Player -->
+  <div class="floating-video-wrap" id="floatingVideoWrap" aria-label="JavaScript Fundamentals Video Player">
+    <!-- Minimized Pill -->
+    <button class="video-mini-pill" id="videoRestoreBtn" type="button" title="Open JS Fundamentals Video (~1 Hr)">
+      <span class="video-mini-dot"></span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <span class="video-mini-text" data-i18n="video_pill">JS in 1 Hr</span>
+      <span class="video-mini-expand">↗</span>
+    </button>
+
+    <!-- Expanded Draggable Player -->
+    <div class="floating-video-card" id="floatingVideoCard">
+      <div class="floating-video-head" id="floatingVideoDragHandle" title="Drag to move">
+        <div class="floating-video-title-wrap">
+          <span class="video-mini-dot"></span>
+          <span class="floating-video-title" data-i18n="video_title">JS Fundamentals (~1 Hr)</span>
+        </div>
+        <div class="floating-video-controls">
+          <a
+            class="video-ctrl-btn"
+            href="https://www.youtube.com/watch?v=W6NZfCO5SIk"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open directly on YouTube"
+          >↗</a>
+          <button class="video-ctrl-btn" id="videoSizeBtn" type="button" title="Toggle Player Size">⛶</button>
+          <button class="video-ctrl-btn" id="videoMinimizeBtn" type="button" title="Minimize player">—</button>
+          <button class="video-ctrl-btn" id="videoCloseBtn" type="button" title="Close player">×</button>
+        </div>
+      </div>
+      <div class="floating-video-body">
+        <iframe
+          id="youtubePlayerFrame"
+          src=""
+          title="JavaScript Course for Beginners – Programming with Mosh"
+          frameborder="0"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="floating-video-foot">
+        <span>Programming with Mosh · ~48m JS Basics</span>
+        <a href="https://www.youtube.com/watch?v=W6NZfCO5SIk" target="_blank" rel="noopener noreferrer" data-i18n="video_watch_yt">Watch on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="portalToast" aria-live="polite"></div>
+</body>
+</html>
