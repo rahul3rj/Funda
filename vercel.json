@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/JavaScript", "destination": "/index.html" },
+    { "source": "/javascript", "destination": "/index.html" },
+    { "source": "/JS", "destination": "/index.html" },
+    { "source": "/js", "destination": "/index.html" },
+    { "source": "/NodeJs", "destination": "/index.html" },
+    { "source": "/nodejs", "destination": "/index.html" },
+    { "source": "/node", "destination": "/index.html" },
+    { "source": "/TypeScript", "destination": "/index.html" },
+    { "source": "/typescript", "destination": "/index.html" },
+    { "source": "/TS", "destination": "/index.html" },
+    { "source": "/ts", "destination": "/index.html" },
+    { "source": "/DSA", "destination": "/index.html" },
+    { "source": "/dsa", "destination": "/index.html" },
+    { "source": "/Python", "destination": "/index.html" },
+    { "source": "/python", "destination": "/index.html" },
+    { "source": "/py", "destination": "/index.html" },
+    { "source": "/SQL", "destination": "/index.html" },
+    { "source": "/sql", "destination": "/index.html" },
+    { "source": "/SystemDesign", "destination": "/index.html" },
+    { "source": "/systemdesign", "destination": "/index.html" },
+    { "source": "/system-design", "destination": "/index.html" }
+  ]
+}

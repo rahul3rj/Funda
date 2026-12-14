@@ -1,5 +1,5 @@
 window.JS_FUNDA_DATA = {
-  scratchpadStarter: `// Free Scratchpad — write any JavaScript and press Ctrl+Enter (or Run Code)!
+  scratchpadStarter: `// Free Scratchpad: write any JavaScript and press Ctrl+Enter (or Run Code)!
 
 const skills = ["Closures", "Promises", "Arrays", "Prototypes"];
 console.log("Practicing:", skills);
@@ -909,7 +909,7 @@ Object.is(+0, -0)    // false`
     },
     {
       title: '8 Falsy Values in JavaScript',
-      note: 'Everything else — including [], {}, "0", "false", and new Boolean(false) — is truthy.',
+      note: 'Everything else (including [], {}, "0", "false", and new Boolean(false)) is truthy.',
       code: `false, 0, -0, 0n, "", null, undefined, NaN
 
 // Quick array compaction:
@@ -933,7 +933,7 @@ push, pop, shift, unshift, splice, sort, reverse`
     },
     {
       title: 'The 4 Rules of `this`',
-      note: 'Arrow functions have NO own `this` — they capture lexical `this` from enclosing scope.',
+      note: 'Arrow functions have NO own `this`: they capture lexical `this` from enclosing scope.',
       code: `1. new Fn()          -> newly created object
 2. fn.call/apply/bind -> explicitly passed object
 3. obj.fn()          -> obj (the receiver)
@@ -985,7 +985,7 @@ section("Heading")        // Purple divider card`
       code: `Boolean(value)`,
       options: ['0n', 'NaN', '"false"', '""'],
       answer: 2,
-      explanation: 'Any non-empty string — including "false" and "0" — is truthy! Only false, 0, -0, 0n, "", null, undefined, and NaN are falsy.'
+      explanation: 'Any non-empty string (including "false" and "0") is truthy! Only false, 0, -0, 0n, "", null, undefined, and NaN are falsy.'
     },
     {
       id: 'qz5',
